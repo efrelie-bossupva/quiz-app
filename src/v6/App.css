@@ -20,31 +20,67 @@
 .v6-header {
   background: #ffffff;
   border-bottom: 1px solid #dce5e2;
-  padding: 18px 22px;
+  padding: 10px 22px;
 }
 
 .v6-header__inner {
   max-width: 760px;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
 }
 
 .v6-brand {
-  display: inline-block;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 0.07em;
-  color: #176e68;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
-  line-height: 1.1;
+  min-width: 0;
+  transition: opacity 0.15s ease;
 }
 
-.v6-brand small {
+.v6-brand:hover {
+  opacity: 0.88;
+}
+
+.v6-brand__logo {
+  height: 60px;
+  width: auto;
   display: block;
-  font-size: 10px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.v6-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.v6-brand__name {
+  color: #17332f;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.v6-brand__academy {
+  color: #176e68;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.v6-brand__tagline {
   color: #526a64;
-  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-top: 1px;
 }
 
 /* Main Centered Column */

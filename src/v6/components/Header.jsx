@@ -18,8 +18,16 @@ export default function Header({ onLogoClick }) {
               : undefined
           }
         >
-          STCA
-          <small>SMART TOOLS CONSTRUCTION ACADEMY</small>
+          <img
+            className="v6-brand__logo"
+            src={`${import.meta.env.BASE_URL}smarttools-logo.png`}
+            alt="Smart Tools Construction Academy"
+          />
+          <div className="v6-brand__text">
+            <span className="v6-brand__name">Smart Tools</span>
+            <span className="v6-brand__academy">Construction Academy</span>
+            <span className="v6-brand__tagline">TRAINING • TOOLS • DIY</span>
+          </div>
         </a>
       </div>
     </header>
