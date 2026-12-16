@@ -1,0 +1,509 @@
+/* ============================================================================
+   v6 — BATHROOM RENOVATION PLANNER STYLES
+   Faithfully matches STCA Bathroom Renovation Planner demo UI
+   ============================================================================ */
+
+.v6-app-root,
+.v6-app-root * {
+  box-sizing: border-box;
+}
+
+.v6-app-root {
+  min-height: 100vh;
+  margin: 0;
+  background: #f4f8f7;
+  color: #17332f;
+  font: 16px/1.45 system-ui, -apple-system, sans-serif;
+}
+
+/* Header */
+.v6-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dce5e2;
+  padding: 18px 22px;
+}
+
+.v6-header__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.v6-brand {
+  display: inline-block;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  color: #176e68;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.v6-brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #526a64;
+  margin-top: 2px;
+}
+
+/* Main Centered Column */
+.v6-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* Typography */
+.v6-app-root h1 {
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.15;
+  margin: 12px 0;
+  color: #17332f;
+  font-weight: 800;
+}
+
+.v6-app-root h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  margin: 10px 0;
+  color: #17332f;
+  font-weight: 750;
+}
+
+.v6-app-root h3 {
+  font-size: 17px;
+  margin: 16px 0 8px;
+  color: #17332f;
+  font-weight: 700;
+}
+
+.v6-app-root p {
+  margin: 8px 0 14px;
+}
+
+.v6-muted {
+  color: #526a64;
+  font-size: 13px;
+}
+
+.v6-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Progress Bar */
+.v6-progress {
+  height: 6px;
+  background: #dce7e4;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.v6-progress div {
+  height: 100%;
+  background: #176e68;
+  transition: width 220ms ease;
+}
+
+/* Main White Panel */
+.v6-panel {
+  background: #ffffff;
+  border: 1px solid #d9e4e0;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 14px 0;
+  box-shadow: 0 4px 18px #203d3210;
+}
+
+/* Option Cards */
+.v6-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.v6-service-list .v6-options {
+  grid-template-columns: 1fr;
+}
+
+.v6-option {
+  background: #ffffff;
+  border: 1px solid #b9cbc6;
+  padding: 16px 12px;
+  min-height: 70px;
+  text-align: left;
+  border-radius: 11px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.v6-option:hover {
+  border-color: #176e68;
+}
+
+.v6-option.on {
+  border: 2px solid #176e68;
+  background: #edf8f4;
+  padding: 15px 11px;
+}
+
+.v6-option strong,
+.v6-option span {
+  display: block;
+}
+
+.v6-option span {
+  font-size: 13px;
+  color: #526a64;
+  margin-top: 5px;
+}
+
+.v6-service-list .v6-option strong {
+  font-size: 16px;
+}
+
+.v6-service-list .v6-option span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.v6-option[aria-pressed='true'] strong {
+  color: #176e68;
+}
+
+/* Good / Better / Best Tiers */
+.v6-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.v6-tiers .v6-option {
+  padding: 12px 8px;
+  min-height: 100px;
+}
+
+.v6-tiers .v6-option.on {
+  padding: 11px 7px;
+}
+
+.v6-price {
+  font-size: clamp(16px, 4vw, 25px);
+  font-weight: 800;
+  white-space: nowrap;
+  color: #17332f;
+  margin-top: 8px;
+}
+
+.v6-tiers .v6-price {
+  font-size: clamp(16px, 4vw, 23px);
+}
+
+.v6-option[aria-pressed='true'] .v6-price {
+  color: #176e68;
+}
+
+.v6-big {
+  font-size: 34px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: #17332f;
+  margin: 4px 0 8px;
+}
+
+/* Buttons & Actions */
+.v6-btn {
+  border: 1px solid #b8cbc4;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 700;
+  background: #ffffff;
+  cursor: pointer;
+  color: #17332f;
+  min-height: 46px;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.v6-btn:hover:not(:disabled) {
+  background: #f4f8f7;
+}
+
+.v6-primary {
+  background: #176e68;
+  color: #ffffff;
+  border-color: #176e68;
+}
+
+.v6-primary:hover:not(:disabled) {
+  background: #135c57;
+}
+
+.v6-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.v6-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.v6-actions .v6-primary {
+  flex: 1;
+}
+
+/* Forms & Inputs */
+.v6-app-root label {
+  display: block;
+  font-weight: 650;
+  margin: 12px 0 6px;
+  color: #17332f;
+}
+
+.v6-app-root input,
+.v6-app-root select,
+.v6-app-root textarea {
+  width: 100%;
+  border: 1px solid #b9cbc6;
+  border-radius: 8px;
+  padding: 11px;
+  min-height: 46px;
+  color: inherit;
+  background: #ffffff;
+  font: inherit;
+}
+
+.v6-app-root textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.v6-plan-textarea {
+  min-height: 220px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  background: #f4f8f7 !important;
+}
+
+.v6-checkbox-row {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px !important;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.v6-checkbox-row input[type='checkbox'] {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: #176e68;
+}
+
+.v6-app-root button:focus-visible,
+.v6-app-root input:focus-visible,
+.v6-app-root select:focus-visible,
+.v6-app-root textarea:focus-visible {
+  outline: 3px solid #85bdb7;
+  outline-offset: 2px;
+}
+
+.v6-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Lines, Dividers, Scope Summary & Warnings */
+.v6-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e1e9e6;
+  padding: 8px 0;
+}
+
+.v6-line b {
+  white-space: nowrap;
+}
+
+.v6-warning {
+  padding: 12px;
+  border-left: 3px solid #bb8e46;
+  background: #fffaee;
+  font-size: 14px;
+  margin: 12px 0;
+  color: #17332f;
+}
+
+.v6-divider {
+  border: 0;
+  border-top: 1px solid #e1e9e6;
+  margin: 18px 0;
+}
+
+.v6-scope-summary {
+  padding: 12px 14px;
+  border: 1px solid #b9cbc6;
+  border-radius: 10px;
+  margin: 12px 0;
+  background: #ffffff;
+}
+
+.v6-scope-summary p {
+  margin: 4px 0 0;
+}
+
+/* Expandable Cost Breakdown Rows */
+.v6-cost-row {
+  border-bottom: 1px solid #e1e9e6;
+  padding: 9px 0;
+}
+
+.v6-cost-row summary {
+  cursor: pointer;
+  font-weight: 650;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  align-items: baseline;
+  list-style: none;
+}
+
+.v6-cost-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.v6-cost-row summary span::before {
+  content: '+ ';
+  color: #176e68;
+}
+
+.v6-cost-row[open] summary span::before {
+  content: '− ';
+}
+
+.v6-cost-row summary:hover {
+  text-decoration: underline;
+}
+
+.v6-cost-row summary b {
+  white-space: nowrap;
+}
+
+.v6-cost-row p {
+  margin: 6px 0 8px;
+  padding-left: 12px;
+}
+
+.v6-derive {
+  margin: 0 0 8px 12px;
+  padding: 8px 12px;
+  background: #f4f8f7;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.v6-derive summary {
+  cursor: pointer;
+  color: #176e68;
+  font-weight: 600;
+  display: block;
+}
+
+.v6-derive summary::before {
+  content: none !important;
+}
+
+.v6-derive-item {
+  padding: 7px 0;
+  border-bottom: 1px solid #dce5e2;
+  font-size: 13px;
+  color: #526a64;
+}
+
+.v6-derive-item:last-child {
+  border-bottom: none;
+}
+
+/* Footer */
+.v6-footer {
+  color: #526a64;
+  font-size: 12px;
+  text-align: center;
+  padding: 16px 0;
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .v6-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .v6-main {
+    padding: 16px 12px;
+  }
+
+  .v6-panel {
+    padding: 15px;
+  }
+
+  .v6-tiers {
+    gap: 5px;
+  }
+
+  .v6-tiers .v6-option {
+    padding: 9px 5px;
+  }
+
+  .v6-tiers .v6-option.on {
+    padding: 8px 4px;
+  }
+
+  .v6-price {
+    font-size: 16px;
+  }
+}
+
+/* Print / PDF */
+@media print {
+  .v6-actions,
+  .v6-header,
+  .v6-footer,
+  .v6-no-print,
+  .v6-progress {
+    display: none !important;
+  }
+
+  .v6-app-root {
+    background: #ffffff;
+  }
+
+  .v6-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .v6-panel {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+}
