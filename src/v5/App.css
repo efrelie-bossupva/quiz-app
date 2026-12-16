@@ -36,13 +36,16 @@
 /* ========================================================
    HEADER
    ======================================================== */
+/* ========================================================
+   HEADER
+   ======================================================== */
 .v5-header {
   background-color: var(--v5-header-bg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 12px 24px;
+  padding: 8px 24px;
 }
 
 .v5-header__container {
@@ -51,16 +54,57 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .v5-header__brand {
   display: flex;
   align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
   transition: opacity 0.15s ease;
 }
 
-.v5-header__brand:hover {
-  opacity: 0.88;
+.v5-header__brand:hover { opacity: 0.88; }
+
+.v5-header__logo {
+  height: 74px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.v5-header__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.v5-header__brand-name {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.v5-header__academy {
+  color: var(--v5-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.v5-header__tagline {
+  color: var(--v5-text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-top: 1px;
 }
 
 .v5-header__title {
@@ -68,8 +112,8 @@
   font-size: 0.95rem;
   font-weight: 500;
   letter-spacing: -0.01em;
+  text-align: right;
 }
-
 /* ========================================================
    MAIN CONTAINER
    ======================================================== */
@@ -78,21 +122,17 @@
   width: 100%;
   max-width: 900px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: 16px 24px 24px;
 }
 
-/* ========================================================
-   HERO / LANDING SCREEN
-   ======================================================== */
 .v5-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 48px 0;
+  padding: 16px 0;
   animation: v5FadeIn 0.3s ease-out;
 }
-
 .v5-hero__badge {
   display: inline-flex;
   align-items: center;
@@ -1193,6 +1233,9 @@
   justify-content: flex-end;
 }
 
+
+
+
 /* ========================================================
    ANIMATIONS & RESPONSIVE
    ======================================================== */
@@ -1238,6 +1281,24 @@
   }
 }
 
+
+/* Phone: drop below the logo and center it */
+@media (max-width: 480px) {
+  .v5-header__container {
+    flex-direction: column;   /* stacks the title under the brand */
+    align-items: center;
+    gap: 6px;
+  }
+
+  .v5-header__title {
+    width: 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
 /* ========================================================
    PRINT STYLES
    ======================================================== */
@@ -1266,4 +1327,30 @@
   .v5-score-gauge-card__number {
     color: #000000 !important;
   }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+#root {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.v5-app-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+
+/* Hide the page scrollbar everywhere, keep scrolling */
+html {
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* old Edge/IE */
+}
+html::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Edge */
+  width: 0;
+  height: 0;
 }
