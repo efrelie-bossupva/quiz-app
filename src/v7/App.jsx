@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Header from "../components/Header";
-import CourseContent, { Footer } from "../components/CourseContent";
+import Header from "./components/Header";
+import CourseContent, { Footer } from "./components/CourseContent";
 import "./App.css";
 
 // Each lesson: [id, label, title, optional note]
