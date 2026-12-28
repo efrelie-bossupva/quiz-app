@@ -5,6 +5,7 @@ import AppV3 from './v3/App';
 import AppV4 from './v4/App';
 import AppV5 from './v5/App';
 import AppV6 from './v6/App';
+import AppV7 from './v7/App';
 import './App.css';
 
 function Home() {
