@@ -83,29 +83,29 @@ export function buildDownloadableHtml(state, evaluation) {
   <meta charset="UTF-8" />
   <title>Bathroom Renovation Plan — ${escapeHtml(fullName)}</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #ffffff; margin: 0; padding: 36px; line-height: 1.55; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0c1527; background: #ffffff; margin: 0; padding: 36px; line-height: 1.55; }
     .container { max-width: 820px; margin: 0 auto; }
-    .header { border-bottom: 3px solid #176e68; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
-    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #176e68; }
-    h1 { margin: 4px 0 0; font-size: 26px; color: #17332f; }
-    .meta { text-align: right; font-size: 13px; color: #526a64; }
-    h2 { font-size: 17px; color: #17332f; border-bottom: 1px solid #e1e9e6; padding-bottom: 6px; margin: 26px 0 12px; }
+    .header { border-bottom: 3px solid #f59e0b; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #d97706; }
+    h1 { margin: 4px 0 0; font-size: 26px; color: #0c1527; }
+    .meta { text-align: right; font-size: 13px; color: #475569; }
+    h2 { font-size: 17px; color: #0c1527; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 26px 0 12px; }
     .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
-    .info-card { background: #f4f8f7; border: 1px solid #d9e4e0; border-radius: 8px; padding: 12px 14px; }
-    .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #526a64; font-weight: 700; }
-    .info-value { font-size: 15px; font-weight: 600; color: #17332f; margin-top: 2px; }
+    .info-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; }
+    .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; font-weight: 700; }
+    .info-value { font-size: 15px; font-weight: 600; color: #0c1527; margin-top: 2px; }
     .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 20px; }
-    .tier-card { border: 1px solid #b9cbc6; border-radius: 10px; padding: 14px; background: #ffffff; }
-    .tier-card--selected { border: 2px solid #176e68; background: #edf8f4; }
-    .tier-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #176e68; }
-    .tier-price { font-size: 24px; font-weight: 800; color: #17332f; margin: 6px 0 2px; }
-    .tier-tagline { font-size: 13px; font-weight: 600; color: #526a64; }
-    .tier-summary { font-size: 12px; color: #526a64; margin: 8px 0 0; }
+    .tier-card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; background: #ffffff; }
+    .tier-card--selected { border: 2px solid #f59e0b; background: #fffbeb; }
+    .tier-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #d97706; }
+    .tier-price { font-size: 24px; font-weight: 800; color: #0c1527; margin: 6px 0 2px; }
+    .tier-tagline { font-size: 13px; font-weight: 600; color: #475569; }
+    .tier-summary { font-size: 12px; color: #475569; margin: 8px 0 0; }
     .breakdown-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    .breakdown-table td { padding: 9px 10px; border-bottom: 1px solid #e1e9e6; font-size: 14px; }
+    .breakdown-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
     .breakdown-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-    .breakdown-table tr.total-row td { border-top: 2px solid #176e68; border-bottom: none; font-size: 15px; padding-top: 12px; }
-    .alert-box { background: #fffaee; border-left: 3px solid #bb8e46; padding: 14px 16px; font-size: 14px; color: #17332f; }
+    .breakdown-table tr.total-row td { border-top: 2px solid #f59e0b; border-bottom: none; font-size: 15px; padding-top: 12px; }
+    .alert-box { background: #fffbeb; border-left: 3px solid #f59e0b; padding: 14px 16px; font-size: 14px; color: #0c1527; }
     ul { margin: 8px 0 0; padding-left: 20px; }
     li { margin-bottom: 6px; font-size: 14px; }
     .disclaimer { margin-top: 32px; padding-top: 14px; border-top: 1px solid #cbd5e1; font-size: 12px; color: #64748b; }
