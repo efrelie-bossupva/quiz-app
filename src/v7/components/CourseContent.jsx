@@ -2,6 +2,7 @@ const details = {
   welcome: {
     summary: "Who this course is for, and what happens over the next twelve weeks.",
     about: "Two minutes with Dr Glenville: who this course is for, and what will happen over the twelve weeks ahead.",
+    videoUrl: "https://files.leadconnectorhq.com/file/6ac399817d735ea2a138019f/yisbel-fullvid.mp4",
   },
   "not-weight-loss": {
     summary: "Not a diet, and not about calories.",
@@ -159,6 +160,7 @@ const lessonCss = `
 .v7 .v7-lesson h1 { max-width:830px; font-size:clamp(38px,6vw,60px); margin:20px 0; letter-spacing:-1px; }
 .v7 .v7-summary { max-width:900px; font-size:23px; line-height:1.6; margin-bottom:14px; }
 .v7-video { max-width:1024px; aspect-ratio:16/9; margin-top:42px; background:var(--plum); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:16px; text-align:center; font:400 20px Poppins,sans-serif; }
+.v7-video.v7-player { display:block; width:100%; padding:0; object-fit:contain; }
 .v7-play { width:80px; height:80px; border-radius:50%; border:2px solid #ffffffb3; display:grid; place-items:center; }
 .v7-play svg { width:32px; height:32px; margin-left:4px; }
 .v7-about { padding:56px 0 80px; border-bottom:1px solid var(--line); }
@@ -251,7 +253,18 @@ export default function CourseContent({ section, lessonId, prev, next, isDone, o
         <p className="v7-meta">
           Lesson {index + 1} of {section.lessons.length} in this part · {type}
         </p>
-        {(type.startsWith("Video") || info.video) && (
+        {info.videoUrl ? (
+          <video
+            key={lessonId}
+            className="v7-video v7-player"
+            src={info.videoUrl}
+            controls
+            playsInline
+            preload="metadata"
+          >
+            Your browser cannot play this video.
+          </video>
+        ) : (type.startsWith("Video") || info.video) && (
           <div className="v7-video">
             <div className="v7-play">
               <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
