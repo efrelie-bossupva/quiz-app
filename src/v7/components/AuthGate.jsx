@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from '../../lib/supabase';
+import Header from "./Header";
 
 const authCss = `
 .auth { max-width:460px; margin:0 auto; padding:56px 20px 72px; font-family:Inter,sans-serif; color:var(--ink,#2b2230); }
@@ -19,7 +20,7 @@ const authCss = `
 export default function AuthGate({ children }) {
   const [session, setSession] = useState(undefined); // undefined = still checking
   const [mode, setMode] = useState("register");
-  const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
+  const [form, setForm] = useState({ firstName: "", lastName: "", phone: "", email: "", password: "", confirm: "" });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const registering = mode === "register";
@@ -53,8 +54,12 @@ export default function AuthGate({ children }) {
             email,
             password: form.password,
             options: {
-              data: { full_name: form.name.trim() },
-              emailRedirectTo: window.location.origin,
+              data: {
+                first_name: form.firstName.trim(),
+                last_name: form.lastName.trim(),
+                phone: form.phone.trim(),
+              },
+              emailRedirectTo: window.location.href,
             },
           })
         : await supabase.auth.signInWithPassword({ email, password: form.password });
@@ -81,7 +86,7 @@ export default function AuthGate({ children }) {
       <>
         <style>{authCss}</style>
         <div className="auth-out">
-          <span>{session.user.user_metadata?.full_name || session.user.email}</span>
+          <span>{session.user.user_metadata?.first_name || session.user.email}</span>
           <button onClick={() => supabase.auth.signOut()}>Log out</button>
         </div>
         {children}
@@ -90,45 +95,58 @@ export default function AuthGate({ children }) {
   }
 
   return (
-    <main className="v7 auth">
-      <style>{authCss}</style>
-      <h1>{registering ? "Register for the course" : "Log in to your course"}</h1>
-      <p>Fat Around the Middle with Dr Marilyn Glenville PhD</p>
+    <div className="v7">
+      <Header current="" completed={0} total={25} onNavigate={() => {}} />
+      <main className="auth">
+        <style>{authCss}</style>
+        <h1>{registering ? "Register for the course" : "Log in to your course"}</h1>
+        <p>Fat Around the Middle with Dr Marilyn Glenville PhD</p>
 
-      <form onSubmit={submit}>
-        {registering && (
+        <form onSubmit={submit}>
+          {registering && (
+            <>
+              <label>
+                First name
+                <input name="firstName" value={form.firstName} onChange={update} autoComplete="given-name" required />
+              </label>
+              <label>
+                Last name
+                <input name="lastName" value={form.lastName} onChange={update} autoComplete="family-name" required />
+              </label>
+              <label>
+                Phone
+                <input name="phone" type="tel" value={form.phone} onChange={update} autoComplete="tel" required />
+              </label>
+            </>
+          )}
           <label>
-            Full name
-            <input name="name" value={form.name} onChange={update} autoComplete="name" required />
+            Email
+            <input name="email" type="email" value={form.email} onChange={update} autoComplete="email" required />
           </label>
-        )}
-        <label>
-          Email
-          <input name="email" type="email" value={form.email} onChange={update} autoComplete="email" required />
-        </label>
-        <label>
-          Password{registering && " (at least 8 characters)"}
-          <input name="password" type="password" value={form.password} onChange={update}
-            autoComplete={registering ? "new-password" : "current-password"}
-            minLength={registering ? 8 : undefined} required />
-        </label>
-        {registering && (
           <label>
-            Confirm password
-            <input name="confirm" type="password" value={form.confirm} onChange={update}
-              autoComplete="new-password" required />
+            Password{registering && " (at least 8 characters)"}
+            <input name="password" type="password" value={form.password} onChange={update}
+              autoComplete={registering ? "new-password" : "current-password"}
+              minLength={registering ? 8 : undefined} required />
           </label>
-        )}
-        <button className="auth-submit" disabled={busy}>
-          {busy ? "Please wait…" : registering ? "Register" : "Log in"}
+          {registering && (
+            <label>
+              Confirm password
+              <input name="confirm" type="password" value={form.confirm} onChange={update}
+                autoComplete="new-password" required />
+            </label>
+          )}
+          <button className="auth-submit" disabled={busy}>
+            {busy ? "Please wait…" : registering ? "Register" : "Log in"}
+          </button>
+        </form>
+
+        {message && <div className="auth-msg" role="alert">{message}</div>}
+
+        <button className="auth-switch" onClick={switchMode}>
+          {registering ? "Already registered? Log in" : "New here? Register"}
         </button>
-      </form>
-
-      {message && <div className="auth-msg" role="alert">{message}</div>}
-
-      <button className="auth-switch" onClick={switchMode}>
-        {registering ? "Already registered? Log in" : "New here? Register"}
-      </button>
-    </main>
+      </main>
+    </div>
   );
 }
