@@ -67,6 +67,11 @@ function Home() {
           </div>
         </div>
         <p className="quiz-picker__footnote">Each quiz takes just a few minutes.</p>
+         {/* Version 7, for testing */}
+        <Link to="/quiz-v7" aria-label="Version 7 (testing)"
+          style={{ display: 'block', width: 'fit-content', margin: '0 auto', padding: 12, fontSize: 32, lineHeight: 1, color: 'inherit', textDecoration: 'none' }}>
+          •
+        </Link>
       </section>
     </main>
   );
