@@ -75,7 +75,11 @@ export default function AuthGate({ children }) {
         : await supabase.rpc("login_v7", { p_email: email, p_password: form.password });
 
       if (error) setMessage(error.message);
-      else if (registering) signIn({ id: data, first_name: form.firstName.trim() });
+      else if (registering) {
+        setMode("login");
+        setForm({ ...form, password: "", confirm: "" });
+        setMessage("Registration successful. Please log in.");
+      }
       else if (data.length) signIn(data[0]);
       else setMessage("Wrong email or password.");
     } catch {
