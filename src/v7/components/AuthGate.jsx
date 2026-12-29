@@ -14,6 +14,12 @@ const authCss = `
 .auth-switch, .auth-out button { padding:0; border:0; background:none; color:var(--plum,#4a1f45); font-size:14px; text-decoration:underline; cursor:pointer; }
 .auth-switch { margin-top:16px; }
 .auth-msg { margin-top:20px; padding:14px 16px; background:#f7dfec; font-size:14px; line-height:20px; }
+.auth input.auth-matched { border-color:#2e8b57; animation:auth-glow .7s ease-out; }
+.auth-match { display:flex; align-items:center; gap:8px; margin:-4px 0 12px; color:#1f7a47; font-size:13px; font-weight:600; animation:auth-pop .35s ease-out; }
+.auth-match span { display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#2e8b57; color:#fff; font-size:12px; }
+@keyframes auth-pop { from { opacity:0; transform:scale(.8); } 70% { transform:scale(1.05); } to { opacity:1; transform:scale(1); } }
+@keyframes auth-glow { from { box-shadow:0 0 0 0 #2e8b5788; } to { box-shadow:0 0 0 8px #2e8b5700; } }
+@media (prefers-reduced-motion:reduce) { .auth input.auth-matched, .auth-match { animation:none; } }
 .auth-out { display:flex; justify-content:flex-end; gap:16px; padding:12px 20px; font-size:16px; }
 `;
 
@@ -34,6 +40,7 @@ export default function AuthGate({ children }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const registering = mode === "register";
+  const matched = form.confirm !== "" && form.password === form.confirm;
 
   const signIn = (next) => {
     try {
@@ -141,8 +148,16 @@ export default function AuthGate({ children }) {
             <label>
               Confirm password
               <input name="confirm" type="password" value={form.confirm} onChange={update}
+                className={matched ? "auth-matched" : ""}
                 autoComplete="new-password" required />
             </label>
+          )}
+          {registering && (
+            <div role="status">
+              {matched && (
+                <div className="auth-match"><span aria-hidden="true">✓</span> Passwords match</div>
+              )}
+            </div>
           )}
           <button className="auth-submit" disabled={busy}>
             {busy ? "Please wait…" : registering ? "Register" : "Log in"}
