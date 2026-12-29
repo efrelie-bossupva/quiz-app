@@ -1,35 +1,50 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { supabase } from '../../lib/supabase';
 import Header from "./Header";
 
 const authCss = `
-.auth { max-width:460px; margin:0 auto; padding:56px 20px 72px; font-family:Inter,sans-serif; color:var(--ink,#2b2230); }
-.auth h1 { margin:0 0 12px; font:500 34px/1.2 Poppins,sans-serif; color:var(--plum,#4a1f45); }
-.auth p { margin:0 0 28px; font-size:18px; line-height:28px; }
-.auth label { display:block; margin-bottom:18px; font-size:16px; font-weight:600; }
-.auth input { display:block; box-sizing:border-box; width:100%; margin-top:6px; padding:12px 14px; border:1px solid var(--line,#d9cfd8); border-radius:4px; font:400 18px Inter,sans-serif; }
+.auth { box-sizing:border-box; width:calc(100% - 32px); max-width:400px; margin:32px auto 48px; padding:28px; border:1px solid var(--line,#d9cfd8); border-radius:12px; background:#fff; font-family:Inter,sans-serif; color:var(--ink,#2b2230); }
+.auth h1 { margin:0 0 8px; font:500 24px/1.3 Poppins,sans-serif; letter-spacing:0; color:var(--plum,#4a1f45); }
+.auth p { margin:0 0 20px; font-size:14px; line-height:21px; }
+.auth label { display:block; margin-bottom:12px; font-size:13px; font-weight:600; }
+.auth input { display:block; box-sizing:border-box; width:100%; margin-top:4px; padding:8px 12px; border:1px solid var(--line,#d9cfd8); border-radius:6px; font:400 15px Inter,sans-serif; }
 .auth input:focus-visible, .auth button:focus-visible { outline:3px solid var(--plum,#4a1f45); outline-offset:2px; }
-.auth-submit { width:100%; min-height:56px; border:0; border-radius:999px; background:var(--pink,#c2367a); color:#fff; font-size:18px; font-weight:700; cursor:pointer; }
+.auth-submit { width:100%; min-height:44px; margin-top:6px; border:0; border-radius:999px; background:var(--pink,#c2367a); color:#fff; font-size:15px; font-weight:700; cursor:pointer; }
 .auth-submit:disabled { opacity:.6; cursor:wait; }
-.auth-switch, .auth-out button { padding:0; border:0; background:none; color:var(--plum,#4a1f45); font-size:16px; text-decoration:underline; cursor:pointer; }
-.auth-switch { margin-top:22px; }
-.auth-msg { margin-top:20px; padding:14px 16px; background:#f7dfec; font-size:16px; line-height:24px; }
+.auth-switch, .auth-out button { padding:0; border:0; background:none; color:var(--plum,#4a1f45); font-size:14px; text-decoration:underline; cursor:pointer; }
+.auth-switch { margin-top:16px; }
+.auth-msg { margin-top:20px; padding:14px 16px; background:#f7dfec; font-size:14px; line-height:20px; }
 .auth-out { display:flex; justify-content:flex-end; gap:16px; padding:12px 20px; font-size:16px; }
 `;
 
+const USER_KEY = "v7-user";
+
+function savedUser() {
+  try {
+    return JSON.parse(localStorage.getItem(USER_KEY));
+  } catch {
+    return null;
+  }
+}
+
 export default function AuthGate({ children }) {
-  const [session, setSession] = useState(undefined); // undefined = still checking
+  const [user, setUser] = useState(savedUser);
   const [mode, setMode] = useState("register");
   const [form, setForm] = useState({ firstName: "", lastName: "", phone: "", email: "", password: "", confirm: "" });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const registering = mode === "register";
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
+  const signIn = (next) => {
+    try {
+      if (next) localStorage.setItem(USER_KEY, JSON.stringify(next));
+      else localStorage.removeItem(USER_KEY);
+    } catch {
+      // Without storage, the login lasts until the page is reloaded.
+    }
+    setUser(next);
+    setForm({ firstName: "", lastName: "", phone: "", email: "", password: "", confirm: "" });
+  };
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -50,26 +65,19 @@ export default function AuthGate({ children }) {
     const email = form.email.trim();
     try {
       const { data, error } = registering
-        ? await supabase.auth.signUp({
-            email,
-            password: form.password,
-            options: {
-              data: {
-                first_name: form.firstName.trim(),
-                last_name: form.lastName.trim(),
-                phone: form.phone.trim(),
-              },
-              emailRedirectTo: window.location.href,
-            },
+        ? await supabase.rpc("register_v7", {
+            p_first: form.firstName.trim(),
+            p_last: form.lastName.trim(),
+            p_email: email,
+            p_phone: form.phone.trim(),
+            p_password: form.password,
           })
-        : await supabase.auth.signInWithPassword({ email, password: form.password });
+        : await supabase.rpc("login_v7", { p_email: email, p_password: form.password });
 
       if (error) setMessage(error.message);
-      else if (registering && !data.session) {
-        setMode("login");
-        setForm({ ...form, password: "", confirm: "" });
-        setMessage("Check your email and click the confirmation link, then log in here.");
-      }
+      else if (registering) signIn({ id: data, first_name: form.firstName.trim() });
+      else if (data.length) signIn(data[0]);
+      else setMessage("Wrong email or password.");
     } catch {
       setMessage("We couldn’t reach the server. Check your connection and try again.");
     } finally {
@@ -77,17 +85,13 @@ export default function AuthGate({ children }) {
     }
   }
 
-  if (session === undefined) {
-    return <main className="auth"><style>{authCss}</style><p>Loading…</p></main>;
-  }
-
-  if (session) {
+  if (user) {
     return (
       <>
         <style>{authCss}</style>
         <div className="auth-out">
-          <span>{session.user.user_metadata?.first_name || session.user.email}</span>
-          <button onClick={() => supabase.auth.signOut()}>Log out</button>
+          <span>{user.first_name}</span>
+          <button onClick={() => signIn(null)}>Log out</button>
         </div>
         {children}
       </>
