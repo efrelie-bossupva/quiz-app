@@ -87,6 +87,7 @@ function App() {
         <Route path="/quiz-v3" element={<AppV3 />} />
         <Route path="/quiz-v1" element={<AppV1 />} />
         <Route path="/quiz-v2" element={<AppV2 />} />
+        <Route path="/quiz-v7" element={<AppV7 />} />
       </Routes>
     </Router>
   );
