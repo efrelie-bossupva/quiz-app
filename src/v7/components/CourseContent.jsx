@@ -2,7 +2,7 @@ const details = {
   welcome: {
     summary: "Who this course is for, and what happens over the next twelve weeks.",
     about: "Two minutes with Dr Glenville: who this course is for, and what will happen over the twelve weeks ahead.",
-    videoUrl: "https://files.leadconnectorhq.com/file/6ac399817d735ea2a138019f/yisbel-fullvid.mp4",
+    videoUrl: "https://files.leadconnectorhq.com/file/6967b10d264f137e60b85da7/new-york.mp4",
   },
   "not-weight-loss": {
     summary: "Not a diet, and not about calories.",
