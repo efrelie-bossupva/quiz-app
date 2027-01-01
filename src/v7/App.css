@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600;700&display=swap');
 .v7 { --plum:#641256; --pink:#d92d8a; --line:#e8d3df; --muted:#6b5866; --ink:#2b0f2a;
   background:#faf8f9; color:var(--ink); min-height:100vh; font-family:Inter,sans-serif; text-align:left; }
 .v7 * { box-sizing:border-box; }
 .v7 h1, .v7 h2 { font-family:Poppins,sans-serif; color:var(--plum); font-weight:600; line-height:1.2; letter-spacing:-.5px; }
-.v7 h1 { font-size:clamp(34px,5vw,48px); margin:12px 0 20px; }
+.v7 h1 { font-size:clamp(38px,6vw,60px); font-weight:600; letter-spacing:-1px; margin:20px 0; }
 .v7 h2 { font-size:36px; margin:14px 0 16px; }
 .v7 p { color:var(--muted); font-size:18px; line-height:1.7; margin:0; }
 .v7-wrap { max-width:1168px; margin:0 auto; padding:0 16px; }
@@ -57,3 +57,50 @@
 html, body { margin:0; padding:0; }
 body { display:block; }
 #root { width:100%; max-width:none; margin:0; padding:0; border:0; }
+
+/* Tracker */
+.v7-tr-hero { padding:64px 0; }
+.v7 .v7-tr-lead { font-size:20px; max-width:660px; }
+.v7-tr-btn { margin-top:28px; background:#db2e8e; color:#fff; border:0; border-radius:999px; padding:16px 32px; font-size:18px; font-weight:600; }
+.v7-tr-form { display:grid; grid-template-columns:minmax(0,620px) minmax(0,425px); gap:60px; align-items:end; justify-content:space-between; max-width:1168px; }
+.v7-tr-form h2 { font-size:30px; margin:0 0 20px; }
+.v7-tr-sliders { border-top:1px solid var(--line); }
+.v7-tr-slider { padding:25px 0; border-bottom:1px solid var(--line); }
+.v7-tr-slider-top { display:flex; justify-content:space-between; align-items:baseline; }
+.v7-tr-slider-top label { font:500 26px Poppins,sans-serif; color:var(--plum); }
+.v7-tr-slider-top span { font-size:18px; color:var(--muted); }
+.v7-tr-slider-top b { font:700 24px Poppins,sans-serif; color:var(--plum); }
+.v7-tr-slider input[type=range] { width:100%; margin:14px 0 8px; accent-color:#db2e8e; cursor:pointer; }
+.v7-tr-ends { display:flex; justify-content:space-between; font-size:18px; color:var(--muted); }
+.v7-tr-side-head { display:flex; align-items:center; gap:16px; }
+.v7-tr-side-head h2 { margin:0 0 20px; white-space:nowrap; }
+.v7-tr-side-head span { flex:1; border-top:1px solid var(--line); margin-bottom:20px; }
+.v7-tr-label { display:block; font:500 22px Poppins,sans-serif; color:var(--plum); margin:20px 0 10px; }
+.v7-tr-label em { font:400 16px Inter,sans-serif; color:var(--muted); font-style:normal; }
+.v7-tr-input { width:100%; height:55px; padding:0 14px; font-size:18px; border:1px solid var(--line); background:#fff; }
+.v7-tr-help { font-size:18px; margin-top:10px; }
+.v7-tr-side .v7-notice { border-left:2px solid var(--pink); margin-top:28px; }
+.v7 .v7-tr-side .v7-notice p { font-size:18px; }
+.v7-tr-sample { background:#f9ecf3; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:70px 0; }
+.v7 .v7-tr-sample .v7-tr-lead { font-size:19px; max-width:650px; }
+.v7-tr-charts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:45px; margin-top:40px; }
+.v7-chart { border-top:1px solid var(--line); padding-top:16px; }
+.v7-chart h3 { font:500 26px Poppins,sans-serif; color:var(--plum); margin:0 0 12px; }
+.v7-chart svg { width:100%; height:auto; display:block; }
+@media (max-width:1000px) { .v7-tr-form { grid-template-columns:minmax(0,1fr); align-items:start; } .v7-tr-charts { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px) { .v7-tr-charts { grid-template-columns:minmax(0,1fr); } }
+
+/* Tracker report */
+.v7-rep { padding:56px 0 80px; }
+.v7-rep-note { margin:32px 0 16px; }
+.v7-rep table { width:100%; border-collapse:collapse; border-top:1px solid var(--line); }
+.v7-rep th { background:#f9ecf3; text-align:left; font:600 18px Poppins,sans-serif; color:var(--plum); }
+.v7-rep td { font-size:18px; }
+.v7-rep th, .v7-rep td { padding:18px 16px; border-bottom:1px solid var(--line); }
+.v7-rep td:first-child { font:500 18px Poppins,sans-serif; color:var(--plum); }
+.v7-rep-back { margin-top:40px; background:#db2e8e; color:#fff; border:0; border-radius:999px; padding:16px 32px; font-size:18px; font-weight:600; }
+@media (max-width:600px) { .v7-rep th, .v7-rep td { padding:12px 6px; font-size:15px; } }
+
+
+.v7-tr-submit { display:block; width:100%; margin-top:28px; cursor:pointer; }
+.v7 .v7-tr-thanks { margin-top:14px; font-size:16px; color:var(--plum); font-weight:500; }

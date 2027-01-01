@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import Header from "./components/Header";
+import Tracker from "./components/Tracker";
+import TrackerReport from "./components/TrackerReport";
 import CourseContent, { Footer } from "./components/CourseContent";
 import "./App.css";
 
@@ -98,21 +100,23 @@ export default function App() {
   const current =
     openId === null ? "Course contents"
     : openId === "welcome" ? "Welcome"
-    : openId === "tracker" ? "Tracker"
+    : openId === "tracker" || openId === "tracker-report" ? "Tracker"
     : "";
 
   const topBar = (
     <Header current={current} completed={done.length} total={allLessons.length} onNavigate={setOpenId} />
   );
 
+  if (openId === "tracker-report") {
+    return (<div className="v7">{topBar}<TrackerReport onBack={() => setOpenId("tracker")} /><Footer /></div>);
+  }
+
   if (openId === "tracker") {
     return (
       <div className="v7">
         {topBar}
-        <div className="v7-wrap v7-section">
-          <h1>Tracker</h1>
-          <p>Add your tracker content here.</p>
-        </div>
+        <Tracker onOpen={setOpenId} />
+        <Footer />
       </div>
     );
   }
@@ -205,3 +209,4 @@ export default function App() {
     </div>
   );
 }
+

@@ -1,0 +1,6 @@
+-- v7 tracker check-ins (already applied to the project)
+-- Check-ins live in tracker_checkins_v7: many rows per user.
+-- tracker_checkins_v7(user_id -> quiz_submissions_v7.id, energy, sleep, cravings, mood, waist_cm, weight_kg, created_at)
+-- save_checkin_v7(p_id, p_energy, p_sleep, p_cravings, p_mood, p_waist, p_weight) inserts a new row each submit.
+-- list_checkins_v7(p_id) returns all rows for a user.
+-- The earlier check-in columns on quiz_submissions_v7 were dropped (unused).
